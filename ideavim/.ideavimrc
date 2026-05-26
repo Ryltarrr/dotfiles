@@ -64,8 +64,8 @@ nmap gi <Action>(GotoImplementation)
 nmap gI <Action>(GotoSuperMethod)
 nmap <C-l> gt
 nmap gl <Action>(ShowHoverInfo)
-nmap <C-u> <C-u>zz
-nmap <C-d> <C-d>zz
+" nmap <C-u> <C-u>zz
+" nmap <C-d> <C-d>zz
 nmap <C-h> gT
 nnoremap zC <Action>(CollapseRegionRecursively)
 nnoremap zO <Action>(ExpandRegionRecursively)
@@ -78,7 +78,7 @@ nmap <C-o> <Action>(Back)
 nmap <C-i> <Action>(Forward)
 imap <C-c> <nop>
 nmap <C-c> <nop>
-nmap <CR> <Action>(flash.search)
+nmap s <Action>(flash.search)
 
 
 nmap <leader>o :NERDTreeToggle<cr>
