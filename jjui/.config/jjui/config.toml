@@ -1,0 +1,26 @@
+[[actions]]
+name = "open_file_in_nvim"
+lua = '''
+local file = context.file()
+if not file then
+  flash({ text = "Aucun fichier sous le curseur", error = true })
+  return
+end
+-- Lancé depuis un terminal nvim ($NVIM) : ouvre le fichier dans un nouvel onglet de cette instance,
+-- le flottant jjui reste dans l'onglet d'origine (fermer l'onglet ramène à jjui)
+local script = [[
+f="$1"; case "$f" in /*) ;; *) f="$PWD/$f" ;; esac
+if [ -n "$NVIM" ]; then
+  nvim --server "$NVIM" --remote-tab "$f"
+else
+  nvim "$f"
+fi
+]]
+jj_interactive("util", "exec", "--", "sh", "-c", script, "sh", file)
+'''
+
+[[bindings]]
+action = "open_file_in_nvim"
+key = "e"
+scope = "revisions.details"
+desc = "open in nvim"
